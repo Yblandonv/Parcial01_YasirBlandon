@@ -1,0 +1,14 @@
+{% extends 'flights/base.html' %}
+
+{% block title %}Registrar vuelo{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Registrar vuelo</h2>
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn" type="submit">Guardar</button>
+    </form>
+</div>
+{% endblock %}

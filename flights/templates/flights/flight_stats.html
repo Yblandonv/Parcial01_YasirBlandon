@@ -1,0 +1,19 @@
+{% extends 'flights/base.html' %}
+
+{% block title %}Estadísticas de vuelos{% endblock %}
+
+{% block content %}
+<h2>Estadísticas</h2>
+<ul>
+    <li><strong>Vuelos Nacionales:</strong> {{ stats.nacionales|default:0 }}</li>
+    <li><strong>Vuelos Internacionales:</strong> {{ stats.internacionales|default:0 }}</li>
+</ul>
+<p>
+    <strong>Precio promedio de vuelos nacionales:</strong>
+    {% if stats.promedio_nacional %}
+        ${{ stats.promedio_nacional|floatformat:2 }}
+    {% else %}
+        N/A
+    {% endif %}
+</p>
+{% endblock %}
